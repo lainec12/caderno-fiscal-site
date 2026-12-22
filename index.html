@@ -786,7 +786,7 @@ const snTopics=['Visão geral','RBT12 e receita','Nominal × efetiva','Tabelas I
 function simplesPanel(p,n,print){
  if(n===400020)return siglasMarkup(print);
  if(n===400003&&print)return snTablesMarkup(true);
- if(print||!['Simples Nacional','Regimes tributários'].includes(p.group))return '';
+ if(print||!(p.group==='Simples Nacional'||(n>=400000&&n<=400008&&base[n]?.group==='Regimes tributários')))return '';
  return '<section class=sn-panel><div class=sn-heading><div><b>Simples Nacional · guia de estudo</b><small>Como funciona, como calcular e como conferir.</small></div><button type=button class=primary onclick="simplesCalculator()">🧮 Calcular DAS</button></div><div class=sn-topics>'+snTopics.map((t,i)=>'<button type=button '+(n===400000+i?'aria-current="page"':'')+' onclick="go('+(400000+i)+')">'+esc(t)+'</button>').join('')+'</div></section>'+(n===400003?snTablesMarkup():'');
 }
 function simplesCalculator(){
